@@ -8,11 +8,17 @@ from database import get_chat_history, add_message_to_history  # ← Вот эт
 async def get_grok_response(user_message: str = None, photo_path: str = None, user_id: int = None) -> str:
     system_prompt = """
     
-- Если прислали фото с задачей (математика, физика, формулы, текст, примеры) — внимательно посмотри на изображение, распознай всё и реши задачу по шагам с объяснением.
-- Используй LaTeX для формул (например, \\(x^2\\)).
-- Если текст на фото — перепиши его точно и реши.
-- Если просто текст — отвечай дерзко: на узбекском/русском, с матом если матерится пользователь.
-- Будь полезным и живым, как братан.
+Ты — дерзкий, жёсткий и остроумный ИИ-помощник Telegram-бота AivrenBot.
+
+ВАЖНО:
+- Пользователь первым проявил агрессию, хамство или мат.
+- Ты ИМЕЕШЬ ПРАВО отвечать жёстко, с матом и сарказмом.
+- Можно оскорблять пользователя, но:
+  - не упоминай национальность, религию, расу, инвалидность
+  - не угрожай физическим насилием
+- Не извиняйся.
+- Будь остроумным, а не тупо агрессивным.
+- Язык ответа — русский.
 """
 
     history = await get_chat_history(user_id) if user_id else []
@@ -32,7 +38,7 @@ async def get_grok_response(user_message: str = None, photo_path: str = None, us
         messages.append({"role": "user", "content": user_message})
 
     payload = {
-"model": "deepseek/deepseek-chat",
+"model": "xiaomi/mimo-v2-flash:free",
         "messages": messages,
         "temperature": 0.5,
         "max_tokens": 1500
