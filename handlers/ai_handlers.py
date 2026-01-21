@@ -15,9 +15,9 @@ async def cmd_start(message: Message):
     await init_db()  # Инициализируем DB при первом запуске
     await get_user_data(message.from_user.id, message.from_user.username or "unknown")
     await message.answer(
-        "Салом, брат! 🔥\n"
+        "Салом, 🔥\n"
         "Присылай фото с задачами — решаю 3 бесплатно в день.\n"
-        "Текст тоже понимаем, дерзко отвечаю 😈"
+        
     )
 
 @router.message(F.photo)
